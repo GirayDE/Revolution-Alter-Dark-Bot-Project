@@ -1,69 +1,37 @@
-# AlterBot (ADB) Suite — Release v4.2.878
+# AlterDarkBot (ADB)e — Update Notes
 
-> **Status Rilis**: SUKSES & SIAP DIGUNAKAN
-> **Waktu Build**: Sabtu, 14 November 2026 pukul 11:30:52 WIB
-> **Target FLA**: `LoadBOTv2.fla`
-> **Target SWF**: `ADBLoader.swf`
+Welcome to the latest **AlterDarkBot (ADB)** update! This release focuses on making everyday farming, bossing, script management, and multi-language support smoother, cleaner, and easier to use across all devices.
 
 ---
 
-## 1. Catatan Pembaruan (Changelog)
+## What's New in This Update
 
-Build Android Puffin/Ruffle (basis ADB 3.9) & iOS menggunakan ADBLoader.swf langsung, dengan nama aplikasi AlterBot ver.4.2.
-
----
-
-## 2. Sinkronisasi Versi Lintas Platform
-
-Mode Sinkronisasi: **TERKUNCI (Semua Platform Mengikuti Master v4.2.878)**
-
-| Platform | Versi Aktif | Metadata Internal yang Disinkronkan |
-| :--- | :--- | :--- |
-| **SWF / ActionScript 3** | `v4.2.878` | `MainTimeline.CURRENT_BOT_VERSION = "4.2.878"` |
-| **Android Puffin/Ruffle (.apk)** | `v4.2.878` | `versionName="4.2.878"`, `versionCode=4020878` |
-| **iOS Native (.ipa)** | `v4.2.878` | `CFBundleShortVersionString="4.2.878"` |
+### 1. Bot Manager
+- **GitHub Bot List Sync**: You can now connect your **Bot List (`BOT BAWAAN`)** directly to a GitHub repository, folder, or raw `.adb`/`.gbot` link. Paste your GitHub link, click **Sync**, and your bot scripts and subfolders will load right inside Bot Manager. Your link is saved automatically so it stays synced whenever you refresh or reopen the app.
+- **Drop List Auto-Pickup & Filter**: Any item added to your **Drop List** is automatically picked up during farming. On the **Item** tab, a new **Decline Except Drop List** checkbox lets you automatically decline every drop except the items you registered in your Drop List.
+- **Smarter Kill & Drop Farming**: When running a `Kill` command, the bot now moves straight to the next command if no target monster is in the area. If the monster is present and you are farming a drop with a target quantity, it keeps fighting and collecting drops until the required amount is reached.
+- **Skill Rotation & Class Auto-Sync**: Changing a skill slot in the Skill Rotation editor now updates the skill name immediately, and switching your class in-game automatically updates the skill names in your list to match your current class.
+- **Batch Quest Turn-In**: Turning in quests now supports batch completion when you have enough items for multiple turn-ins at once.
+- **Client Tab — Bypass Map Level / Locked**: Added a checkbox on the **Client** tab to bypass client-side map level and locked-zone restrictions.
+- **Bot Explorer & Mode Custom Polish**: Fixed the white-box bug when searching in Bot Explorer, improved its layout and button spacing, and refined **Mode Custom** (`TARGET & ULTRA BOSS` and `AURA / DEBUFF & INOVASI`) for cleaner alignment and more reliable Ultra Boss warning, aura, and evade handling.
 
 ---
 
-## 3. Status Script ActionScript 3 (Pembaruan Kode)
-
-- **Semua skrip ActionScript 3 (167+ modul) dalam kondisi sinkron dan up-to-date** dengan SWF rilis.
-- Tidak ada perubahan file `.as` baru sejak kompilasi terakhir.
-
----
-
-## 4. Artefak Distribusi & Checksum SHA-256
-
-Daftar file biner dan paket yang dihasilkan pada rilis ini:
-
-| Nama File | Platform / Format | Ukuran | Checksum SHA-256 |
-| :--- | :--- | :--- | :--- |
-| `ADBLoader.swf` | Shockwave Flash Biner (AVM2) | 1.38 MB | `a8588ec69efc6560cb510fd9b03b9e7e27b33b2f2d989d3a66bff93042aa66b5` |
-| `AlterBot ver.4.2 (Ruffles).apk` | Android Mobile (Puffin / Ruffle WASM, 16KB Page-Aligned) | 55.50 MB | `b68ab18a6fb6d5f9c2d6ca0315e5828e07ad3108daa1d87caa4b008e6342060d` |
-| `AlterBot ver.4.2 (iOS).ipa` | iOS Native App (Payload Bundle) | 22.87 MB | `b2e2fc2dee298c2c226d8d6874fcf676e0611f395a1d277e412e62a3395530d6` |
-| `version.json` | Manifest Metadata Rilis | 753 B | `45698e93d578b268ecb3882c4012daf0427c6601ee403821aeb8d9b5b359f935` |
+### 2. Maid Remake
+- **Multi-Profile Configs (Save & Load)**: Added a config profile dropdown with **`+`** and **`-`** buttons so you can save, name, switch, and delete multiple Maid Remake setups that remain saved after restarting the app.
+- **Custom Skill Presets**: Added **`+`** and **`-`** buttons next to **Skill Preset** so you can save your own named class skill rotations and remove custom presets anytime.
+- **Locked Zone Handler & Bypass Map Level**: Converted **Locked Zone Handler** into a clean checkbox and added **Bypass Map Level** in **Options**.
+- **Improved Attack Priority**: Maid Remake now prioritizes monsters listed in **Attack Priority**, targets other monsters only when priority targets are gone, and immediately switches back as soon as a priority target respawns.
+- **Improved Special Anims & Skill Action**: **Special Anims** now reacts to both boss warning messages and active buffs/debuffs/auras, and automatically retries casting your **skill action** slot if it was briefly blocked by Global Cooldown.
 
 ---
 
-## 5. Panduan Penggunaan & Instalasi
-
-### Windows PC Desktop
-1. Ekstrak file `.zip` / `.7z` atau buka langsung file `.exe` rilis.
-2. Bot menggunakan internal Flash Player Standalone Anti-Freeze yang dioptimalkan.
-3. Tidak memerlukan instalasi Adobe Animate atau Flash Player eksternal.
-
-### Android (Puffin / Ruffle Mobile)
-1. Pasang file `.apk` pada perangkat Android (mendukung Android versi 10 hingga Android 16).
-2. Native library sudah 16 KB page-aligned dan ditandatangani skema v1, v2, serta v3.
-3. Dilengkapi ikon kustom ADB (ikon legacy, round, dan adaptive foreground).
-
-### iOS / iPadOS
-1. Instal file `.ipa` menggunakan sideload tool seperti Sideloadly, AltStore, TrollStore, atau Scarlet.
-2. Pastikan profil developer dipercayai pada menu *Settings > General > VPN & Device Management*.
-
-### Safari Web PWA
-1. Ekstrak bundle zip atau 7z Safari-PWA ke folder lokal.
-2. Buka `index.html` pada browser Chrome, Safari, Edge, atau Firefox untuk memainkan secara offline dengan engine Ruffle WASM.
+### 3. Cell Grabber
+- **Direct Tercessuinotlim Fast Travel**: Fast Map Travel shortcuts to `tercessuinotlim` (Oblivion, Twins, Taro, Swindle, Nulgath, Polish, Carnage, Lae) now teleport directly to `tercessuinotlim` without stopping at `citadel` first.
 
 ---
-*Dokumentasi ini dibuat otomatis oleh AlterDarkBot Builder Studio v2.0 pada Sabtu, 14 November 2026 pukul 11:30:52 WIB*
+
+### 4. Option Menu & Multi-Language Support
+- **Added Tagalog (Philippine)**: **Tagalog** is now available in the Option Menu language selector alongside English, Indonesian, Japanese, Malay, Russian, Portuguese, Arabic, Chinese, Thai, Vietnamese, Hindi, and Latin.
+- **Full UI & Notification Translation**: Switching languages in the Option Menu now updates the **Main Menu**, **Option Menu**, **Bot Manager** (tabs, empty lists, Script Preview, Bot Explorer, and Mode Custom), **Quest Tracker**, **Grab Quest**, **Update Info** window, and in-app notifications/status messages.
+- **Cleaner Layout & English Splash Screen**: Removed the `Resurrect (0s)` button from the Option Menu for a more balanced bottom row, and updated the startup loading screen to clean English.
