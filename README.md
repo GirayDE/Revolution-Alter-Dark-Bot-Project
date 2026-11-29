@@ -1,4 +1,4 @@
-# AlterDarkBot (ADB)e — Update Notes
+# AlterDarkBot (ADB) — Update Notes
 
 Welcome to the latest **AlterDarkBot (ADB)** update! This release focuses on making everyday farming, bossing, script management, and multi-language support smoother, cleaner, and easier to use across all devices.
 
